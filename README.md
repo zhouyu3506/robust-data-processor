@@ -5,24 +5,6 @@ The system demonstrates reliable ingestion, normalization, and asynchronous work
 
  Architecture Overview
 
-robust-data-processor/
-│
-├── IngestService/ # Receives HTTP requests, normalizes envelope, publishes to Pub/Sub
-│ ├── src/main/java/org.example/
-│ │ ├── IngestController.java
-│ │ ├── IngestServiceImpl.java
-│ │ └── PubSubConfig.java
-│ └── Dockerfile
-│
-├── WorkerService/ # Pulls messages from Pub/Sub, decodes JSON, writes to GCS
-│ ├── src/main/java/org.example/
-│ │ ├── PubSubMessageReceiver.java
-│ │ ├── NormalizedLog.java
-│ │ └── GcsWriter.java
-│ └── Dockerfile
-│
-└── README.md
-
  Component Responsibilities
 1. Ingest Service (Cloud Run HTTP API)
 
@@ -58,7 +40,7 @@ Structured output is stored under:
 
 gs://processed-logs/tenant-1/log-xxx.json
 
-☁️ Deployment Guide (Cloud Run + Pub/Sub + GCS)
+ Deployment Guide (Cloud Run + Pub/Sub + GCS)
 Enable required APIs:
 
 gcloud services enable run.googleapis.com pubsub.googleapis.com storage.googleapis.com
