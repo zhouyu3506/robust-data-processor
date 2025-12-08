@@ -4,7 +4,10 @@ A scalable, cloud-native data ingestion and processing pipeline built on Java Sp
 The system demonstrates reliable ingestion, normalization, and asynchronous worker processing.
 
  Architecture Overview
- robust-data-processor/
+ ## 📁 Project Structure
+
+```plaintext
+robust-data-processor/
 │
 ├── IngestService/                      # Handles HTTP ingestion, normalizes input, publishes to Pub/Sub
 │   ├── src/main/java/org/example/
@@ -26,8 +29,10 @@ The system demonstrates reliable ingestion, normalization, and asynchronous work
 │   ├── src/main/java/org/example/
 │   └── pom.xml
 │
-├── pom.xml                              # Parent Maven build
-└── README.md                            # Architecture, deployment guide, demo instructions
+├── pom.xml                             # Parent Maven build
+└── README.md                           # Architecture, deployment guide, demo instructions
+```
+
 
 
 
