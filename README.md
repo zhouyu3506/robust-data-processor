@@ -4,6 +4,26 @@ A scalable, cloud-native data ingestion and processing pipeline built on Java Sp
 The system demonstrates reliable ingestion, normalization, and asynchronous worker processing.
 
  Architecture Overview
+ robust-data-processor/
+│
+├── IngestService/            # Receives HTTP requests, normalizes envelope, publishes to Pub/Sub
+│   ├── src/main/java/org.example/
+│   │   ├── IngestController.java
+│   │   ├── IngestServiceImpl.java
+│   │   └── PubSubConfig.java
+│   └── Dockerfile
+│
+├── WorkerService/            # Pulls messages from Pub/Sub, decodes JSON, writes to GCS
+│   ├── src/main/java/org.example/
+│   │   ├── PubSubMessageReceiver.java
+│   │   ├── NormalizedLog.java
+│   │   └── GcsWriter.java
+│   └── Dockerfile
+│
+├── Common/                   # Shared configs (optional)
+│
+└── README.md
+
 
  Component Responsibilities
 1. Ingest Service (Cloud Run HTTP API)
