@@ -5,16 +5,6 @@ The system demonstrates reliable ingestion, normalization, and asynchronous work
 
  Architecture Overview
 
-
-mermaid
-flowchart LR
-A[Client Request / curl / Postman] --> B[Ingest Service / Cloud Run]
-B -->|Publishes JSON| C[Pub/Sub Topic]
-C -->|Push Subscription| D[Worker Service / Cloud Run]
-D -->|Normalized Logs| E[GCS Bucket / processed-logs]
-
- Project Structure
-
 robust-data-processor/
 │
 ├── IngestService/ # Receives HTTP requests, normalizes envelope, publishes to Pub/Sub
@@ -73,7 +63,7 @@ Enable required APIs:
 
 gcloud services enable run.googleapis.com pubsub.googleapis.com storage.googleapis.com
 
-1️⃣ Create Pub/Sub Topic & Subscription
+1. Create Pub/Sub Topic & Subscription
 
 gcloud pubsub topics create ingest-topic
 
@@ -83,11 +73,11 @@ gcloud pubsub subscriptions create ingest-topic-sub
 "
 --push-auth-service-account=worker-sa@YOUR_PROJECT_ID.iam.gserviceaccount.com
 
-2️⃣ Create GCS Bucket
+2. Create GCS Bucket
 
 gsutil mb -l us-central1 gs://processed-logs-YOUR_PROJECT_ID/
 
-3️⃣ Build & Push Docker Images
+3.  Build & Push Docker Images
 Ingest Service
 
 docker buildx build --platform linux/amd64 -t ingest-service:v1 .
@@ -100,7 +90,7 @@ docker buildx build --platform linux/amd64 -t worker-service:v1 .
 docker tag worker-service:v1 us-central1-docker.pkg.dev/YOUR_PROJECT_ID/services/worker-service:v1
 docker push us-central1-docker.pkg.dev/YOUR_PROJECT_ID/services/worker-service:v1
 
-4️⃣ Deploy Cloud Run
+4. Deploy Cloud Run
 Ingest API
 
 gcloud run deploy ingest-service
