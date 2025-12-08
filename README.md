@@ -4,25 +4,31 @@ A scalable, cloud-native data ingestion and processing pipeline built on Java Sp
 The system demonstrates reliable ingestion, normalization, and asynchronous worker processing.
 
  Architecture Overview
- robust-data-processor/
+robust-data-processor/
 │
-├── IngestService/            # Receives HTTP requests, normalizes envelope, publishes to Pub/Sub
-│   ├── src/main/java/org.example/
-│   │   ├── IngestController.java
-│   │   ├── IngestServiceImpl.java
-│   │   └── PubSubConfig.java
-│   └── Dockerfile
+├── IngestService/                      # Handles HTTP ingestion, normalizes input, publishes to Pub/Sub
+│   ├── src/main/java/org/example/
+│   │   ├── IngestController.java       # REST endpoint /ingest
+│   │   ├── IngestServiceImpl.java      # Business logic: validate + publish
+│   │   └── PubSubConfig.java           # Pub/Sub topic publisher config
+│   ├── src/main/resources/
+│   └── Dockerfile                      # Build image for Cloud Run
 │
-├── WorkerService/            # Pulls messages from Pub/Sub, decodes JSON, writes to GCS
-│   ├── src/main/java/org.example/
-│   │   ├── PubSubMessageReceiver.java
-│   │   ├── NormalizedLog.java
-│   │   └── GcsWriter.java
-│   └── Dockerfile
+├── WorkerService/                      # Consumes Pub/Sub, processes and writes to GCS
+│   ├── src/main/java/org/example/
+│   │   ├── PubSubMessageReceiver.java  # Subscriber callback handler
+│   │   ├── NormalizedLog.java          # Log model for JSON parsing
+│   │   └── GcsWriter.java              # Writes processed logs to Google Cloud Storage
+│   ├── src/main/resources/
+│   └── Dockerfile                      # Build image for Cloud Run
 │
-├── Common/                   # Shared configs (optional)
+├── Common/                             # Shared utilities / models (optional)
+│   ├── src/main/java/org/example/
+│   └── pom.xml
 │
-└── README.md
+├── pom.xml                              # Parent Maven build
+└── README.md                            # Full architecture, deployment guide, demo instructions
+
 
 
  Component Responsibilities
